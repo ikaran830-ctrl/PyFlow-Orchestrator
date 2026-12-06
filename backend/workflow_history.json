@@ -1,0 +1,461 @@
+[
+    {
+        "workflow_name": "example_workflow",
+        "execution_date": "2026-11-30T19:16:48.302118",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0,
+            "transform": 0.0,
+            "validate": 0.0,
+            "load": 0.0
+        }
+    },
+    {
+        "workflow_name": "example_workflow",
+        "execution_date": "2026-11-30T19:22:21.469141",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.001,
+            "transform": 0.0001,
+            "validate": 0.0005,
+            "load": 0.0004
+        }
+    },
+    {
+        "workflow_name": "example_workflow",
+        "execution_date": "2026-11-30T20:06:33.545110",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0004,
+            "transform": 0.0002,
+            "validate": 0.0003,
+            "load": 0.0002
+        }
+    },
+    {
+        "workflow_name": "example_workflow",
+        "execution_date": "2026-12-01T18:56:35.145560",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0008,
+            "transform": 0.0002,
+            "validate": 0.0003,
+            "load": 0.0002
+        }
+    },
+    {
+        "workflow_name": "example_workflow",
+        "execution_date": "2026-12-01T19:20:43.782528",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0026,
+            "transform": 0.0008,
+            "validate": 0.0001,
+            "load": 0.0001
+        }
+    },
+    {
+        "workflow_name": "example_workflow_2026-12-03",
+        "execution_date": "2026-12-03T12:32:48.873094",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0009,
+            "transform": 0.0001,
+            "validate": 0.0002,
+            "load": 0.0008
+        }
+    },
+    {
+        "workflow_name": "example_workflow_2026-12-01",
+        "execution_date": "2026-12-03T12:35:21.007512",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0015,
+            "transform": 0.0002,
+            "validate": 0.0005,
+            "load": 0.0002
+        }
+    },
+    {
+        "workflow_name": "example_workflow_2026-12-02",
+        "execution_date": "2026-12-03T12:35:23.042397",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0007,
+            "transform": 0.0004,
+            "validate": 0.0003,
+            "load": 0.0003
+        }
+    },
+    {
+        "workflow_name": "example_workflow_2026-12-03",
+        "execution_date": "2026-12-03T12:35:25.068324",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0009,
+            "transform": 0.0004,
+            "validate": 0.0003,
+            "load": 0.0002
+        }
+    },
+    {
+        "workflow_name": "example_workflow",
+        "execution_date": "2026-12-03T12:54:08.767691",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0008,
+            "transform": 0.0003,
+            "validate": 0.0003,
+            "load": 0.0002
+        }
+    },
+    {
+        "workflow_name": "example_workflow",
+        "execution_date": "2026-12-03T13:00:00.366591",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0007,
+            "transform": 0.0003,
+            "validate": 0.0002,
+            "load": 0.0002
+        }
+    },
+    {
+        "workflow_name": "example_workflow",
+        "execution_date": "2026-12-03T13:03:02.075563",
+        "status": "Failed",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Failed",
+            "validate": "Success",
+            "load": "Skipped"
+        },
+        "execution_times": {
+            "extract": 2.0007,
+            "transform": 0.001,
+            "validate": 0.0003,
+            "load": 0
+        }
+    },
+    {
+        "workflow_name": "example_workflow_2026-12-02",
+        "execution_date": "2026-12-04T18:46:10.763062",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0008,
+            "transform": 0.0003,
+            "validate": 0.0003,
+            "load": 0.0002
+        }
+    },
+    {
+        "workflow_name": "example_workflow_2026-12-03",
+        "execution_date": "2026-12-04T18:46:12.789481",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0009,
+            "transform": 0.0002,
+            "validate": 0.0002,
+            "load": 0.0003
+        }
+    },
+    {
+        "workflow_name": "example_workflow_2026-12-02",
+        "execution_date": "2026-12-04T18:48:36.953515",
+        "status": "Failed",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Failed",
+            "validate": "Success",
+            "load": "Skipped"
+        },
+        "execution_times": {
+            "extract": 2.0014,
+            "transform": 0.0008,
+            "validate": 0.0003,
+            "load": 0
+        }
+    },
+    {
+        "workflow_name": "example_workflow_2026-12-03",
+        "execution_date": "2026-12-04T18:48:38.974636",
+        "status": "Failed",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Failed",
+            "validate": "Success",
+            "load": "Skipped"
+        },
+        "execution_times": {
+            "extract": 2.0007,
+            "transform": 0.0004,
+            "validate": 0.0001,
+            "load": 0
+        }
+    },
+    {
+        "workflow_name": "example_workflow",
+        "execution_date": "2026-12-04T19:02:13.921228",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.001,
+            "transform": 0.0003,
+            "validate": 0.0007,
+            "load": 0.0004
+        }
+    },
+    {
+        "workflow_name": "example_workflow",
+        "execution_date": "2026-12-04T19:04:09.075676",
+        "status": "Failed",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Failed",
+            "validate": "Success",
+            "load": "Skipped"
+        },
+        "execution_times": {
+            "extract": 2.0009,
+            "transform": 0.0014,
+            "validate": 0.0002,
+            "load": 0
+        }
+    },
+    {
+        "workflow_name": "example_workflow",
+        "execution_date": "2026-12-04T19:09:08.735005",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0006,
+            "transform": 0.0003,
+            "validate": 0.0004,
+            "load": 0.0003
+        }
+    },
+    {
+        "workflow_name": "example_workflow_2026-12-01",
+        "execution_date": "2026-12-04T22:14:24.233004",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0011,
+            "transform": 0.0004,
+            "validate": 0.0004,
+            "load": 0.0004
+        }
+    },
+    {
+        "workflow_name": "example_workflow_2026-12-02",
+        "execution_date": "2026-12-04T22:14:26.276749",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0011,
+            "transform": 0.0006,
+            "validate": 0.0002,
+            "load": 0.0002
+        }
+    },
+    {
+        "workflow_name": "example_workflow_2026-12-03",
+        "execution_date": "2026-12-04T22:14:28.304703",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0007,
+            "transform": 0.0001,
+            "validate": 0.0003,
+            "load": 0.0002
+        }
+    },
+    {
+        "workflow_name": "example_workflow_2026-12-01",
+        "execution_date": "2026-12-04T22:16:49.027325",
+        "status": "Failed",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Failed",
+            "validate": "Success",
+            "load": "Skipped"
+        },
+        "execution_times": {
+            "extract": 2.0006,
+            "transform": 0.0005,
+            "validate": 0.0006,
+            "load": 0
+        }
+    },
+    {
+        "workflow_name": "example_workflow_2026-12-02",
+        "execution_date": "2026-12-04T22:16:51.122087",
+        "status": "Failed",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Failed",
+            "validate": "Success",
+            "load": "Skipped"
+        },
+        "execution_times": {
+            "extract": 2.0105,
+            "transform": 0.0009,
+            "validate": 0.0018,
+            "load": 0
+        }
+    },
+    {
+        "workflow_name": "example_workflow_2026-12-01",
+        "execution_date": "2026-12-04T22:17:40.116718",
+        "status": "Failed",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Failed",
+            "validate": "Success",
+            "load": "Skipped"
+        },
+        "execution_times": {
+            "extract": 2.0011,
+            "transform": 0.0003,
+            "validate": 0.0003,
+            "load": 0
+        }
+    },
+    {
+        "workflow_name": "example_workflow_2026-12-02",
+        "execution_date": "2026-12-04T22:17:42.144003",
+        "status": "Failed",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Failed",
+            "validate": "Success",
+            "load": "Skipped"
+        },
+        "execution_times": {
+            "extract": 2.0011,
+            "transform": 0.0004,
+            "validate": 0.0003,
+            "load": 0
+        }
+    },
+    {
+        "workflow_name": "example_workflow",
+        "execution_date": "2026-12-04T22:20:49.942542",
+        "status": "Success",
+        "task_status": {
+            "extract": "Success",
+            "transform": "Success",
+            "validate": "Success",
+            "load": "Success"
+        },
+        "execution_times": {
+            "extract": 2.0009,
+            "transform": 0.0003,
+            "validate": 0.002,
+            "load": 0.0009
+        }
+    }
+]

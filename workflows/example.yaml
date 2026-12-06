@@ -1,0 +1,25 @@
+name: example_workflow
+
+tasks:
+  - id: extract
+    function: extract_data
+    retries: 1
+
+  - id: transform
+    depends_on:
+      - extract
+    function: transform_data
+    retries: 3
+
+  - id: validate
+    depends_on:
+      - extract
+    function: validate_data
+    retries: 2
+
+  - id: load
+    depends_on:
+      - transform
+      - validate
+    function: load_data
+    retries: 1
