@@ -46,7 +46,7 @@ PyFlow/
 │   │   ├── services/
 │   │   ├── __init__.py
 │   │   └── main.py
-│   │
+│   ├── requirements.txt
 │   ├── run_scheduled_workflow.py
 │   ├── run_workflow.py
 │   ├── test_alerts.py
@@ -73,7 +73,7 @@ PyFlow/
 ### 1. Clone the repository
 
 ```bash
-git clone <your-github-repository-url>
+git clone https://github.com/ikaran830-ctrl/PyFlow-Orchestrator.git
 ```
 
 ### 2. Navigate to the backend directory
