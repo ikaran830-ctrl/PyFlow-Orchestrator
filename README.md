@@ -21,6 +21,14 @@ The project provides REST API endpoints using FastAPI to execute and monitor wor
 - **Alert System:** Generates alerts when workflow execution fails.
 - **REST API:** Provides endpoints through FastAPI and Swagger UI.
 
+## Screenshots
+
+### PyFlow API Documentation
+![PyFlow Swagger UI](screenshots/pyflow-swagger.png)
+
+### Successful Workflow Execution
+![Workflow Execution Success](screenshots/workflow-success.png)
+
 ## Technology Stack
 
 - Python
@@ -62,6 +70,9 @@ PyFlow/
 │   ├── view_history.py
 │   └── workflow_history.json
 │
+├── screenshots/
+│   ├── pyflow-swagger.png
+│   └── workflow-success.png
 ├── tests/
 ├── workflows/
 │   └── example.yaml
@@ -79,7 +90,7 @@ git clone https://github.com/ikaran830-ctrl/PyFlow-Orchestrator.git
 ### 2. Navigate to the backend directory
 
 ```bash
-cd PyFlow/backend
+cd PyFlow-Orchestrator/backend
 ```
 
 ### 3. Create a virtual environment
