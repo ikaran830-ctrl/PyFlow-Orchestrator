@@ -31,6 +31,9 @@ The platform provides REST API endpoints using FastAPI and an interactive monito
 ### Successful Workflow Execution
 ![Workflow Execution Success](screenshots/workflow-success.png)
 
+### Live Workflow Monitoring Dashboard
+![PyFlow Monitoring Dashboard](screenshots/dashboard-success.png)
+
 ## Technology Stack
 
 - Python
@@ -78,7 +81,7 @@ PyFlow/
 ├── screenshots/
 │   ├── pyflow-swagger.png
 │   └── workflow-success.png
-│
+│   └── dashboard-success.png
 └── README.md
 ```
 
