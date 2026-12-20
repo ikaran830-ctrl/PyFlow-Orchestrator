@@ -1,4 +1,7 @@
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 from app.api.workflow_routes import router as workflow_router
 
@@ -26,3 +29,12 @@ def health_check():
 
 
 app.include_router(workflow_router)
+
+
+dashboard_path = Path(__file__).resolve().parent.parent / "dashboard"
+
+app.mount(
+    "/dashboard",
+    StaticFiles(directory=dashboard_path, html=True),
+    name="dashboard"
+)

@@ -1,4 +1,5 @@
 from fastapi import APIRouter, HTTPException
+from threading import Thread, Lock
 
 from app.services.workflow_loader import WorkflowLoader
 from app.services.workflow_executor import WorkflowExecutor
@@ -37,57 +38,104 @@ FUNCTIONS = {
 
 
 # --------------------------------------------------
+# ACTIVE WORKFLOW MANAGEMENT
+# --------------------------------------------------
+
+active_executor = None
+workflow_state = "Idle"
+workflow_name = None
+workflow_lock = Lock()
+
+
+# --------------------------------------------------
+# BACKGROUND WORKFLOW EXECUTION
+# --------------------------------------------------
+
+def execute_workflow_in_background(executor):
+
+    global workflow_state
+
+    try:
+        executor.execute()
+
+        with workflow_lock:
+            workflow_state = "Completed"
+
+    except Exception as error:
+
+        print(f"Workflow execution error: {error}")
+
+        with workflow_lock:
+            workflow_state = "Failed"
+
+
+# --------------------------------------------------
 # 1. Run Workflow
 # --------------------------------------------------
 
 @router.post("/run", response_model=WorkflowRunResponse)
 def run_workflow():
 
+    global active_executor, workflow_state, workflow_name
+
     try:
-        loader = WorkflowLoader("../workflows/example.yaml")
-        workflow = loader.load()
 
-        tasks = workflow["tasks"]
+        with workflow_lock:
 
-        for task in tasks:
-            function_name = task.get("function")
+            if workflow_state in ["Running", "Paused"]:
+                raise HTTPException(
+                    status_code=409,
+                    detail="A workflow is already running."
+                )
 
-            if function_name:
-                if function_name not in FUNCTIONS:
-                    raise ValueError(
-                        f"Unknown function: {function_name}"
-                    )
+            loader = WorkflowLoader("../workflows/example.yaml")
+            workflow = loader.load()
 
-                task["function"] = FUNCTIONS[function_name]
+            tasks = workflow["tasks"]
 
-        executor = WorkflowExecutor(
-            tasks,
-            workflow_name=workflow["name"]
-        )
+            for task in tasks:
 
-        executor.execute()
+                function_name = task.get("function")
 
-        workflow_status = (
-            "Failed"
-            if "Failed" in executor.status.values()
-            else "Success"
-        )
+                if function_name:
 
-        message = (
-            "Workflow execution failed."
-            if workflow_status == "Failed"
-            else "Workflow executed successfully."
-        )
+                    if function_name not in FUNCTIONS:
+                        raise ValueError(
+                            f"Unknown function: {function_name}"
+                        )
+
+                    task["function"] = FUNCTIONS[function_name]
+
+            executor = WorkflowExecutor(
+                tasks,
+                workflow_name=workflow["name"]
+            )
+
+            active_executor = executor
+            workflow_name = workflow["name"]
+            workflow_state = "Running"
+
+            thread = Thread(
+                target=execute_workflow_in_background,
+                args=(executor,),
+                daemon=True
+            )
+
+            thread.start()
 
         return {
-            "message": message,
+            "message": "Workflow execution started.",
             "workflow_name": workflow["name"],
             "task_status": executor.status,
             "execution_times": executor.monitor.get_execution_times(),
             "progress": executor.monitor.get_progress()
         }
 
+    except HTTPException:
+        raise
+
     except Exception as error:
+
         raise HTTPException(
             status_code=500,
             detail=str(error)
@@ -95,7 +143,109 @@ def run_workflow():
 
 
 # --------------------------------------------------
-# 2. Get Workflow History
+# 2. Pause Workflow
+# --------------------------------------------------
+
+@router.post("/pause")
+def pause_workflow():
+
+    global workflow_state
+
+    with workflow_lock:
+
+        if active_executor is None:
+            raise HTTPException(
+                status_code=404,
+                detail="No workflow has been started."
+            )
+
+        if workflow_state != "Running":
+            raise HTTPException(
+                status_code=400,
+                detail=f"Cannot pause workflow. Current state: {workflow_state}"
+            )
+
+        active_executor.pause()
+        workflow_state = "Paused"
+
+    return {
+        "message": "Workflow pause requested.",
+        "workflow_name": workflow_name,
+        "status": workflow_state
+    }
+
+
+# --------------------------------------------------
+# 3. Resume Workflow
+# --------------------------------------------------
+
+@router.post("/resume")
+def resume_workflow():
+
+    global workflow_state
+
+    with workflow_lock:
+
+        if active_executor is None:
+            raise HTTPException(
+                status_code=404,
+                detail="No workflow has been started."
+            )
+
+        if workflow_state != "Paused":
+            raise HTTPException(
+                status_code=400,
+                detail=f"Cannot resume workflow. Current state: {workflow_state}"
+            )
+
+        active_executor.resume()
+        workflow_state = "Running"
+
+    return {
+        "message": "Workflow resumed successfully.",
+        "workflow_name": workflow_name,
+        "status": workflow_state
+    }
+
+
+# --------------------------------------------------
+# 4. Get Current Workflow Status
+# --------------------------------------------------
+@router.get("/logs")
+def get_workflow_logs():
+
+    if active_executor is None:
+        return {"logs": []}
+
+    return {
+        "logs": active_executor.get_logs()
+    }
+
+
+@router.get("/control")
+def get_workflow_control_status():
+
+    if active_executor is None:
+        return {
+            "workflow_name": None,
+            "status": "Idle",
+            "task_status": {},
+            "execution_times": {},
+            "progress": 0,
+            "task_timeline": []
+        }
+
+    return {
+        "workflow_name": workflow_name,
+        "status": workflow_state,
+        "task_status": active_executor.status,
+        "execution_times": active_executor.monitor.get_execution_times(),
+        "progress": active_executor.monitor.get_progress(),
+        "task_timeline": active_executor.monitor.get_task_timeline()
+    }
+
+# --------------------------------------------------
+# 5. Get Workflow History
 # --------------------------------------------------
 
 @router.get("/history", response_model=WorkflowHistoryResponse)
@@ -109,7 +259,7 @@ def get_workflow_history():
 
 
 # --------------------------------------------------
-# 3. Get Latest Workflow Execution
+# 6. Get Latest Workflow Execution
 # --------------------------------------------------
 
 @router.get("/latest", response_model=LatestWorkflowResponse)
@@ -130,7 +280,7 @@ def get_latest_workflow():
 
 
 # --------------------------------------------------
-# 4. Get Workflow History by Status
+# 7. Get Workflow History by Status
 # --------------------------------------------------
 
 @router.get(
@@ -167,7 +317,7 @@ def get_workflow_history_by_status(status: str):
 
 
 # --------------------------------------------------
-# 5. Get Task History by Status
+# 8. Get Task History by Status
 # --------------------------------------------------
 
 @router.get(
@@ -223,8 +373,9 @@ def get_task_history_by_status(task_id: str, status: str):
 
 
 # --------------------------------------------------
-# 6. Run Backfill
+# 9. Run Backfill
 # --------------------------------------------------
+
 @router.post(
     "/backfill",
     response_model=BackfillResponse,
@@ -263,6 +414,7 @@ def run_backfill(request: BackfillRequest):
     ]
 
     try:
+
         result = backfill.run_backfill(
             request.start_date,
             request.end_date,
@@ -286,6 +438,7 @@ def run_backfill(request: BackfillRequest):
         }
 
     except ValueError as error:
+
         raise HTTPException(
             status_code=400,
             detail=str(error)

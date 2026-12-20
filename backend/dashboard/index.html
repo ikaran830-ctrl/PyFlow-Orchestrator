@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyFlow Orchestrator Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>PyFlow Orchestrator</h1>
+    <p>Live Workflow Monitoring Dashboard</p>
+
+    <section>
+        <h2>Workflow Overview</h2>
+        <p>Workflow: <span id="workflowName">Loading...</span></p>
+        <p>Status: <span id="workflowStatus">Loading...</span></p>
+        <p>Progress: <span id="progress">0%</span></p>
+
+        <progress id="progressBar" value="0" max="100"></progress>
+    </section>
+
+    <section>
+        <h2>Workflow Controls</h2>
+        <button onclick="startWorkflow()">Start Workflow</button>
+        <button onclick="pauseWorkflow()">Pause Workflow</button>
+        <button onclick="resumeWorkflow()">Resume Workflow</button>
+    </section>
+
+    <section>
+        <h2>Task Monitoring</h2>
+
+        <table border="1" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>Task Name</th>
+                    <th>Status</th>
+                    <th>Execution Time (seconds)</th>
+                </tr>
+            </thead>
+
+            <tbody id="taskTable">
+                <tr>
+                    <td colspan="3">Waiting for workflow data...</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    <!-- Gantt Chart -->
+    <section class="card">
+        <h2>Workflow Gantt Chart</h2>
+        <div id="ganttChart">
+            Start a workflow to view task timeline.
+        </div>
+    </section>
+
+    <!-- Real-Time Workflow Logs -->
+    <section class="card">
+        <h2>Real-Time Workflow Logs</h2>
+
+        <div id="workflowLogs">
+            Waiting for workflow logs...
+        </div>
+    </section>
+
+    <section>
+        <h2>Recent Workflow History</h2>
+        <div id="history">Loading history...</div>
+    </section>
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
